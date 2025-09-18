@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>City Hospital</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #afc6e0;
+      color: #024d92;
+    }
+    header {
+      background: #0077cc;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 36px;
+      margin: 0;
+    }
+    nav {
+      background: #005fa3;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a, .dropdown button {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    nav a:hover, .dropdown button:hover {
+      text-decoration: underline;
+    }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 160px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border-radius: 4px;
+      z-index: 999;
+    }
+    .dropdown-content a {
+      color: #333;
+      padding: 10px;
+      text-decoration: none;
+      display: block;
+    }
+    .dropdown-content a:hover {
+      background: #f1f1f1;
+    }
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0077cc;
+      margin-top: 30px;
+
+    }
+    ul {
+      list-style: square;
+      margin-left: 20px;
+    }
+    form {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f8ff;
+      border-radius: 8px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="submit"] {
+      background: #0077cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background: #005fa3;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+      background: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>City Hospital</h1>
+    <p>We provide quality healthcare services with compassion.</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+
+    <div class="dropdown">
+      <button onclick="toggleDropdown('aboutMenu')">About ▼</button>
+      <div id="aboutMenu" class="dropdown-content">
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#ranking">Ranking</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button onclick="toggleDropdown('contactMenu')">Contact ▼</button>
+      <div id="contactMenu" class="dropdown-content">
+        <a href="#contact">Contact Info</a>
+        <a href="#appointment">Book Appointment</a>
+        <a href="#location">Location</a>
+        <a href="#doctor chat">Doctor chat</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home">
+      <h2>Welcome</h2>
+      <p>At City Hospital, we are committed to providing top-notch medical care with modern facilities and expert doctors.</p>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p>City Hospital has been serving the community for over 25 years with a wide range of services.</p>
+    </section>
+
+    <section id="services">
+      <h2>Our Services</h2>
+      <ul>
+        <li>Emergency Care</li>
+        <li>General Medicine</li>
+        <li>Pediatrics</li>
+        <li>Cardiology</li>
+        <li>Diagnostics & Imaging</li>
+        <li>Surgery</li>
+      </ul>
+    </section>
+
+    <section id="doctors">
+      <h2>Our Doctors</h2>
+      <p>Dr. Vishwa– Cardiologist</p>
+      <p>Dr. Shri hari – Orthopedic Surgeon</p>
+      <p>Dr. Syed– Pediatrician</p>
+      <p>Dr. Sree Haran- Surgeon</p>
+    </section>
+     
+    <section id="ranking">
+       <h2> Ranking </h2>
+       <p> our hospital is top in Cadiology</p>
+       <p> our hospital provides best service for General medicine in pondicherry</p>
+       <p> we are at 7 the position in national level open heart surgery</p>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p><strong>Address:</strong> 7 near kv text, ig signal</p>
+      <p><strong>Phone:</strong>+91 04132966235</p>
+      <p><strong>Email:</strong> pondymyltispl@hospital.com</p>
+    </section>
+
+    <section id="appointment">
+      <h2>Book Appointment</h2>
+      <form>
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br>
+
+        <label>Phone:</label><br>
+        <input type="text" name="phone" required><br>
+
+        <label>Department:</label><br>
+        <select name="department">
+          <option>Out Patient</option>
+          <option>Physiotherapy</option>
+          <option>Neurology</option>
+          <option>Dental</option>
+        </select><br>
+
+        <label>Message:</label><br>
+        <textarea name="message" rows="4"></textarea><br>
+
+        <input type="submit" value="Submit">
+      </form>
+    </section>
+  <section id="location">
+  <h2>Our Location</h2>
+  <p>We are located in the IG Signal for easy access.</p>
+
+  <!-- Working Google Map Embed for your location -->
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.882226837448!2d79.8035151!3d11.9318913!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5361a5e185e6cf%3A0xf902df4f5a48ba04!2sRKS%20Infotech!5e0!3m2!1sen!2sin!4v1694553500000!5m2!1sen!2sin" 
+    width="100%" 
+    height="300" 
+    style="border:50;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+
+  <p>
+    <a href="https://www.google.com/maps/place/RKS+Infotech/@11.9318913,79.8035151,17z/data=!3m1!4b1!4m6!3m5!1s0x3a5361a5e185e6cf:0xf902df4f5a48ba04!8m2!3d11.9318861!4d79.80609!16s%2Fg%2F11gxnw2t5j?entry=ttu" 
+       target="_blank" rel="noopener">
+       View on Google Maps
+    </a>
+  </p>
+</section>
+
+    </section> -->
+    <section id="doctor chat">
+    <h2>Doctors Chat</h2>
+    <h2> Doctors chat </h2>
+     <p> you can  directly chat with our doctor through whatsapp</p>
+     <div>by consulting to our doctor they will provide services through online 
+          if not get enough result immediatley come to hospital
+          or else you fill face serious issues
+        </div>
+  </main>
+
+  <footer>
+    <p>© 2025 City Hospital. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDropdown(id) {
+      document.querySelectorAll('.dropdown-content').forEach(menu => {
+        if(menu.id === id) {
+          menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        } else {
+          menu.style.display = 'none';
+        }
+      });
+    }
+
+    // Close dropdown if clicked outside
+    window.onclick = function(event) {
+      if (!event.target.matches('button')) {
+        document.querySelectorAll('.dropdown-content').forEach(menu => {
+          menu.style.display = 'none';
+        });
+      }
+    }
+  </script>
+</body>
+</html>

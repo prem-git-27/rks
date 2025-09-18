@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f8ff;
+  color: #333;
+}
+
+/* Header */
+.hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2575fc;
+  color: white;
+  padding: 15px 40px;
+}
+
+.hospital-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.hospital-header nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hospital-header nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+}
+
+.hero h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+/* Appointment Form */
+.appointment-section {
+  background: #fff;
+  width: 60%;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.appointment-section h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.appointment-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.appointment-section input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.appointment-section button {
+  padding: 12px;
+  font-size: 16px;
+  background: #2575fc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.appointment-section button:hover {
+  background: #1e5ed8;
+}
+
+/* Response */
+.response {
+  margin-top: 15px;
+  font-weight: bold;
+  color: green;
+}
+
+/* Footer */
+.hospital-footer {
+  text-align: center;
+  padding: 20px;
+  background: #2575fc;
+  color: white;
+  margin-top: 40px;
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>City Hospital</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #eef6fb;
+      color: #024d92;
+      scroll-behavior: smooth;
+    }
+
+    /* Header with gradient */
+    header {
+      background: linear-gradient(135deg, #0077cc, #00b4d8);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    header h1 {
+      font-size: 42px;
+      margin: 0;
+      animation: fadeInDown 1s ease;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* Navigation bar */
+    nav {
+      background: #005fa3;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a, .dropdown button {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    nav a:hover, .dropdown button:hover {
+      color: #67aabe;
+      transform: scale(1.1);
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 180px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border-radius: 6px;
+      z-index: 999;
+    }
+    .dropdown-content a {
+      color: #333;
+      padding: 12px;
+      text-decoration: none;
+      display: block;
+      transition: background 0.3s ease;
+    }
+    .dropdown-content a:hover {
+      background: #eaf4ff;
+    }
+
+    /* Main content */
+    main {
+      padding: 30px;
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 1.2s ease;
+    }
+    h2 {
+      color: #0077cc;
+      margin-top: 30px;
+      border-left: 5px solid #00b4d8;
+      padding-left: 10px;
+    }
+
+    /* Card style for lists */
+    ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    ul li {
+      background: #f1f8ff;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    ul li:hover {
+      transform: translateY(-5px);
+      background: #e1f4ff;
+    }
+
+    /* Doctors list */
+    .doctor-card {
+      background: #f9faff;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .doctor-card:hover {
+      transform: translateX(5px);
+      background: #eaf7ff;
+    }
+
+    /* Appointment form */
+    form {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f1f8ff;
+      border-radius: 10px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border-color 0.3s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #00b4d8;
+      outline: none;
+    }
+    input[type="submit"] {
+      background: #0077cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.5s ease, transform 0.5s ease;
+    }
+    input[type="submit"]:hover {
+      background: #005fa3;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      background: #333;
+      color: white;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll reveal effect */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>City Hospital</h1>
+    <p>We provide quality healthcare services with compassion.</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <div class="dropdown">
+      <button onclick="toggleDropdown('aboutMenu')">About ▼</button>
+      <div id="aboutMenu" class="dropdown-content">
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#ranking">Ranking</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button onclick="toggleDropdown('contactMenu')">Contact ▼</button>
+      <div id="contactMenu" class="dropdown-content">
+        <a href="#contact">Contact Info</a>
+        <a href="#appointment">Book Appointment</a>
+        <a href="#location">Location</a>
+        <a href="#doctorchat">Doctor Chat</a>
+        <a href="#doctor consultancy">Doctor consultancy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="reveal">
+      <h2>Welcome</h2>
+      <p>At City Hospital, we are committed to providing top-notch medical care with modern facilities and expert doctors.</p>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2>About Us</h2>
+      <p>City Hospital has been serving the community for over 25 years with a wide range of services.</p>
+    </section>
+
+    <section id="services" class="reveal">
+      <h2>Our Services</h2>
+      <ul>
+        <li>Emergency Care</li>
+        <li>General Medicine</li>
+        <li>Pediatrics</li>
+        <li>Cardiology</li>
+        <li>Diagnostics & Imaging</li>
+        <li>Surgery</li>
+      </ul>
+    </section>
+
+    <section id="doctors" class="reveal">
+      <h2>Our Doctors</h2>
+      <div class="doctor-card">Dr. Vishwa – Cardiologist</div>
+      <div class="doctor-card">Dr. Shri Hari – Orthopedic Surgeon</div>
+      <div class="doctor-card">Dr. Syed – Pediatrician</div>
+      <div class="doctor-card">Dr. Sree Haran – Surgeon</div>
+    </section>
+     
+    <section id="ranking" class="reveal">
+       <h2>Ranking</h2>
+       <p>Our hospital is top in Cardiology.</p>
+       <p>We provide the best service for General Medicine in Pondicherry.</p>
+       <p>We are ranked 7th nationally in open-heart surgery.</p>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact Us</h2>
+      <p><strong>Address:</strong> 7 near KV text, IG Signal</p>
+      <p><strong>Phone:</strong> +91 04132966235</p>
+      <p><strong>Email:</strong> pondymyltispl@hospital.com</p>
+    </section>
+
+    <section id="appointment" class="reveal">
+      <h2>Book Appointment</h2>
+      <form>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" required>
+
+        <label>Department:</label>
+        <select name="department">
+          <option>Out Patient</option>
+          <option>Physiotherapy</option>
+          <option>Neurology</option>
+          <option>Dental</option>
+        </select>
+
+        <label>Message:</label>
+        <textarea name="message" rows="4"></textarea>
+
+        <input type="submit" value="Submit">
+      </form>
+    </section>
+
+    <section id="location" class="reveal">
+      <h2>Our Location</h2>
+      <p>We are located near IG Signal for easy access.</p>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!..." 
+        width="100%" height="300" style="border:0;" allowfullscreen loading="lazy">
+      </iframe>
+    </section>
+
+    <section id="doctorchat" class="reveal">
+      <h2>Doctors Chat</h2>
+      <p>You can directly chat with our doctors through WhatsApp.</p>
+      <div>By consulting online, doctors will provide guidance. If your condition doesn’t improve, please visit the hospital immediately.</div>
+    </section>
+    <section id="doctor consultancy" class="reveal">
+        <h2> Doctor consultancy</h2>
+        <p> book consultancy through online </p>
+        
+        </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 City Hospital. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDropdown(id) {
+      document.querySelectorAll('.dropdown-content').forEach(menu => {
+        if(menu.id === id) {
+          menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        } else {
+          menu.style.display = 'none';
+        }
+      });
+    }
+
+    // Close dropdown if clicked outside
+    window.onclick = function(event) {
+      if (!event.target.matches('button')) {
+        document.querySelectorAll('.dropdown-content').forEach(menu => {
+          menu.style.display = 'none';
+        });
+      }
+    }
+
+    // Reveal on scroll
+    window.addEventListener("scroll", revealElements);
+    function revealElements() {
+      let reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        let windowHeight = window.innerHeight;
+        let elementTop = reveals[i].getBoundingClientRect().top;
+        let elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+  </script>
+</body>
+</html>-
